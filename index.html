@@ -6,23 +6,23 @@
   <title>LMNS0 Cilacap — Dashboard Operasional</title>
   <style>
     :root {
-      --bg: #f3f5f9;
+      --bg: #f6f4f8;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1e3a8a;
-      --primary-dark: #172554;
-      --primary-soft: #eff6ff;
-      --accent: #db2777;
-      --accent-soft: #fdf2f8;
+      --surface-2: #fdf8fb;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5dce5;
+      --primary: #db2777;
+      --primary-dark: #9d174d;
+      --primary-soft: #fdf2f8;
+      --accent: #ec4899;
+      --accent-soft: #fce7f3;
       --success: #15803d;
       --success-soft: #f0fdf4;
       --warn: #b45309;
       --warn-soft: #fffbeb;
-      --danger: #b91c1c;
-      --danger-soft: #fef2f2;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -39,68 +39,171 @@
       font-size: 14px; line-height: 1.45; overflow-x: hidden;
     }
 
-    body { padding-bottom: calc(var(--nav-height) + 20px); }
+    body.auth-mode { padding-bottom: 0; background: #ffffff; }
+    body:not(.auth-mode) { padding-bottom: calc(var(--nav-height) + 20px); }
     .hidden { display: none !important; }
 
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff; padding: 12px 14px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 2px 12px rgba(157, 23, 77, 0.22);
     }
     .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .brand-badge { background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
-    .topbar-sub { margin-top: 3px; font-size: 11.5px; color: rgba(255, 255, 255, 0.85); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .brand-badge { background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.35); }
+    .topbar-sub { margin-top: 3px; font-size: 11.5px; color: rgba(255, 255, 255, 0.9); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn-group { display: flex; gap: 6px; align-items: center; }
 
     button { font-family: inherit; cursor: pointer; border: none; border-radius: var(--radius-sm); font-weight: 600; transition: transform 0.08s ease, opacity 0.15s ease; }
     button:active { transform: scale(0.97); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; padding: 7px 10px; font-size: 12px; border: 1px solid rgba(255, 255, 255, 0.22); }
-    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%); color: #fff; padding: 11px 14px; font-size: 13.5px; width: 100%; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.16); color: #fff; padding: 7px 10px; font-size: 12px; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: #fff; padding: 12px 14px; font-size: 13.5px; width: 100%; border-radius: var(--radius-md); }
     .btn-secondary { background: var(--surface-2); color: var(--text); padding: 8px 12px; font-size: 12.5px; border: 1px solid var(--border); }
     .btn-secondary.active-mode { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-accent { background: var(--accent); color: #fff; padding: 9px 12px; font-size: 12.5px; }
+    .btn-accent { background: var(--primary); color: #fff; padding: 9px 12px; font-size: 12.5px; }
 
     .container { padding: 12px; max-width: 960px; margin: 0 auto; }
+    body.auth-mode .container { padding: 0; max-width: 100%; }
+
+    /* Halaman Login Terpisah (Referensi Life / Aware Portal) */
+    .portal-auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 20px;
+      background:
+        radial-gradient(circle at 85% 6%, rgba(236, 72, 153, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 94%, rgba(245, 158, 11, 0.12), transparent 36%),
+        #ffffff;
+    }
+    .portal-login-card {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .portal-brand {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .portal-logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+    }
+    .portal-logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: #f59e0b;
+      display: inline-block;
+    }
+    .portal-title {
+      margin: 6px 0 2px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .portal-subtitle {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .portal-field {
+      margin-bottom: 16px;
+    }
+    .portal-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    .portal-label span { color: var(--primary); }
+    .portal-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .portal-input {
+      width: 100%;
+      padding: 12px 46px 12px 2px;
+      border: none;
+      border-bottom: 1.5px solid #d1d5db;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .portal-input:focus {
+      border-bottom-color: var(--primary);
+    }
+    .portal-eye-btn {
+      position: absolute;
+      right: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .portal-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 6px 0 20px;
+      font-size: 12.5px;
+    }
+    .portal-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #374151;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .portal-check input { width: 15px; height: 15px; margin: 0; accent-color: var(--primary); }
+    .portal-link {
+      background: transparent;
+      color: var(--primary);
+      padding: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .portal-btn-submit {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.28);
+    }
+    .portal-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px; }
     .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .card-title { font-size: 14.5px; font-weight: 700; margin: 0; }
     .muted { color: var(--muted); font-size: 12px; }
-
-    .glass-auth-wrap {
-      min-height: calc(100vh - 128px); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 20px 12px 26px; border-radius: 24px;
-      background:
-        radial-gradient(620px 340px at 12% 10%, rgba(56, 189, 248, 0.24), transparent 60%),
-        radial-gradient(520px 360px at 92% 88%, rgba(99, 102, 241, 0.28), transparent 62%),
-        linear-gradient(160deg, #040711 0%, #091326 52%, #050a14 100%);
-      border: 1px solid rgba(148, 163, 184, 0.18); box-shadow: 0 20px 50px rgba(2, 6, 23, 0.32);
-    }
-    .glass-login-card {
-      width: 100%; max-width: 404px; padding: 24px 20px 20px; border-radius: 24px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(9, 15, 30, 0.86) 100%);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(186, 230, 253, 0.22); color: #f8fafc;
-    }
-    .glass-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: #bae6fd; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(125, 211, 252, 0.24); margin-bottom: 10px; }
-    .glass-kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; }
-    .glass-title { margin: 0; font-size: 24px; font-weight: 800; color: #ffffff; }
-    .glass-subtitle { margin: 5px 0 18px; font-size: 12.5px; color: #94a3b8; }
-    .glass-label { display: block; font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    .glass-input-box { position: relative; display: flex; align-items: center; margin-bottom: 14px; }
-    .glass-icon { position: absolute; left: 13px; font-size: 14px; pointer-events: none; }
-    .glass-input { width: 100%; padding: 12px 76px 12px 40px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(2, 6, 23, 0.58); color: #f8fafc; font-size: 14px; }
-    .glass-eye-btn { position: absolute; right: 8px; background: rgba(30, 41, 59, 0.78); color: #e0f2fe; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 9px; padding: 5px 10px; font-size: 11px; font-weight: 700; }
-    .glass-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 18px; font-size: 12px; color: #cbd5e1; }
-    .glass-check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
-    .glass-link { background: transparent; color: #7dd3fc; padding: 2px 0; font-size: 12px; border-bottom: 1px dashed rgba(125, 211, 252, 0.45); }
-    .glass-btn-submit { width: 100%; padding: 13px 16px; border-radius: 14px; background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); color: #ffffff; font-size: 14px; font-weight: 800; }
-    .glass-footer-bar { margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(148, 163, 184, 0.16); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #94a3b8; }
-    .glass-status-pill { padding: 3px 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); color: #e2e8f0; font-weight: 600; }
-    .modal-box.glass-modal { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(18px); border: 1px solid rgba(148, 163, 184, 0.28); color: #f8fafc; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -109,18 +212,13 @@
     .kpi-card.danger::before { background: var(--danger); }
     .kpi-card.warn::before { background: var(--warn); }
     .kpi-card.success::before { background: var(--success); }
-    .kpi-card.accent::before { background: var(--accent); }
+    .kpi-card.accent::before { background: var(--primary-dark); }
     .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
     .kpi-value { font-size: 21px; font-weight: 800; line-height: 1.15; }
     .kpi-sub { margin-top: 4px; font-size: 11px; color: var(--muted); }
 
-    .alert-box { background: var(--danger-soft); border: 1px solid #fecaca; color: var(--danger); border-radius: var(--radius-md); padding: 10px 12px; font-size: 12.5px; margin-bottom: 12px; }
-    .summary-banner { background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: var(--radius-md); padding: 11px 12px; margin-bottom: 10px; }
+    .summary-banner { background: var(--primary-soft); border: 1px solid #fbcfe8; border-radius: var(--radius-md); padding: 11px 12px; margin-bottom: 10px; }
     .summary-banner-title { font-size: 12px; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
-    .summary-banner-big { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
-    .missing-box { background: var(--warn-soft); border: 1px solid #fde68a; border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 10px; }
-    .missing-title { font-size: 12px; font-weight: 700; color: var(--warn); margin-bottom: 6px; }
-    .missing-list { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .chip-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .chip-row::-webkit-scrollbar { display: none; }
@@ -131,24 +229,21 @@
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); }
     .badge-success { background: var(--success-soft); color: var(--success); }
-    .badge-info { background: var(--primary-soft); color: var(--primary); }
-    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-info { background: var(--primary-soft); color: var(--primary-dark); }
 
     .search-box, input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; color: var(--text); font-family: inherit; font-size: 13.5px; }
+    .search-box:focus, input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
     .date-row { display: flex; gap: 6px; align-items: center; }
     .date-row input { flex: 1; min-width: 0; }
-    .btn-today { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; padding: 9px 10px; font-size: 11.5px; white-space: nowrap; }
+    .btn-today { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #f9a8d4; padding: 9px 10px; font-size: 11.5px; white-space: nowrap; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 
-    .item-card { border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-md); padding: 11px 12px; margin-bottom: 8px; }
+    .item-card { border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-md); padding: 11px 12px; margin-bottom: 8px; cursor: pointer; }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
     .item-title { font-weight: 700; font-size: 13.5px; word-break: break-word; }
     .item-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
-    .item-addr { margin-top: 6px; font-size: 12px; background: #fff; padding: 6px 8px; border-radius: var(--radius-sm); border: 1px dashed var(--border); }
-    .compare-box { margin-top: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; font-size: 12px; }
-    .compare-title { font-weight: 700; margin-bottom: 6px; color: var(--primary-dark); }
 
     .zone-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 7px; background: var(--surface-2); cursor: pointer; }
     .zone-name { font-weight: 700; font-size: 13px; }
@@ -161,16 +256,17 @@
     .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
     .nav-icon { font-size: 16px; line-height: 1; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.58); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 14px; }
     .modal-box { background: var(--surface); border-radius: var(--radius-lg); width: 100%; max-width: 440px; padding: 16px; max-height: 88vh; overflow-y: auto; }
     .modal-title { font-size: 16px; font-weight: 800; margin: 0 0 10px; }
-    .toast { position: fixed; left: 50%; bottom: calc(var(--nav-height) + 14px); transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; z-index: 60; max-width: 92vw; text-align: center; }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #111827; color: #fff; padding: 9px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; z-index: 60; max-width: 92vw; text-align: center; }
+    body:not(.auth-mode) .toast { bottom: calc(var(--nav-height) + 14px); }
     .empty-state { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 13px; }
   </style>
 </head>
-<body>
+<body class="auth-mode">
 
-  <header class="topbar">
+  <header class="topbar hidden" id="mainTopbar">
     <div class="topbar-row">
       <div class="brand-title">
         <span>LMNS0 Cilacap</span>
@@ -191,44 +287,47 @@
   </header>
 
   <main class="container">
-    <section id="guestNotice" class="glass-auth-wrap">
-      <div class="glass-login-card">
-        <div class="glass-kicker">
-          <span class="glass-kicker-dot"></span>
-          <span>Anteraja &bull; LMNS0 Cilacap</span>
+    <section id="guestNotice" class="portal-auth-wrap">
+      <div class="portal-login-card">
+        <div class="portal-brand">
+          <div class="portal-logo-mark">
+            <span>LMNS0</span>
+            <span class="portal-logo-dot"></span>
+          </div>
+          <h2 class="portal-title">Aware Staging Portal</h2>
+          <p class="portal-subtitle" id="guestNoticeDesc">Anteraja Cilacap &bull; Masuk dengan NIK &amp; PIN</p>
         </div>
-        <h2 class="glass-title">Selamat Datang</h2>
-        <p class="glass-subtitle" id="guestNoticeDesc">
-          Masuk dengan NIK dan password/PIN untuk memantau SLA, zona, pickup, dan produktivitas.
-        </p>
 
         <form id="inlineLoginForm" onsubmit="handleLogin(event, 'inline')">
-          <label class="glass-label" for="inlineLoginNik">NIK</label>
-          <div class="glass-input-box">
-            <span class="glass-icon">🪪</span>
-            <input type="text" id="inlineLoginNik" class="glass-input" placeholder="Masukkan NIK Anda" autocomplete="username" required />
+          <div class="portal-field">
+            <label class="portal-label" for="inlineLoginNik">NIK <span>*</span></label>
+            <div class="portal-input-wrap">
+              <input type="text" id="inlineLoginNik" class="portal-input" placeholder="Masukkan NIK" autocomplete="username" required />
+            </div>
           </div>
 
-          <label class="glass-label" for="inlineLoginPassword">Password / PIN</label>
-          <div class="glass-input-box">
-            <span class="glass-icon">🔒</span>
-            <input type="password" id="inlineLoginPassword" class="glass-input" placeholder="Masukkan Password / PIN" autocomplete="current-password" required />
-            <button type="button" class="glass-eye-btn" onclick="togglePasswordVisibility('inlineLoginPassword', this)">Lihat</button>
+          <div class="portal-field">
+            <label class="portal-label" for="inlineLoginPassword">Password / PIN <span>*</span></label>
+            <div class="portal-input-wrap">
+              <input type="password" id="inlineLoginPassword" class="portal-input" placeholder="Masukkan Password / PIN" autocomplete="current-password" required />
+              <button type="button" class="portal-eye-btn" onclick="togglePasswordVisibility('inlineLoginPassword', this)">Lihat</button>
+            </div>
           </div>
 
-          <div class="glass-row">
-            <label class="glass-check">
+          <div class="portal-meta-row">
+            <label class="portal-check">
               <input type="checkbox" id="rememberNikCheck" checked onchange="onRememberToggle()" />
-              <span id="lastNikHint">Ingat NIK terakhir</span>
+              <span id="lastNikHint">Ingat NIK</span>
             </label>
-            <button type="button" class="glass-link" onclick="openForgotPassModal()">Lupa password?</button>
+            <button type="button" class="portal-link" onclick="openForgotPassModal()">Lupa password?</button>
           </div>
 
-          <button type="submit" class="glass-btn-submit" id="btnInlineLogin">Sign In &rarr;</button>
+          <button type="submit" class="portal-btn-submit" id="btnInlineLogin">Login</button>
         </form>
 
-        <div class="glass-footer-bar">
-          <span class="glass-status-pill" id="lastNikBadge">NIK Tersimpan: -</span>
+        <div class="portal-footer">
+          <span id="lastNikBadge">NIK Tersimpan: -</span>
+          <span>&bull;</span>
           <span>Supabase &bull; LMNS0</span>
         </div>
       </div>
@@ -236,10 +335,6 @@
 
     <div id="dashboardContent" class="hidden">
       <section id="tab-ringkasan" class="tab-panel">
-        <div id="anomalyBox" class="alert-box hidden">
-          <strong>Perhatian Operasional:</strong>
-          <ul id="anomalyList"></ul>
-        </div>
         <div class="kpi-grid" id="kpiGrid"></div>
         <div class="card">
           <div class="card-header">
@@ -250,8 +345,8 @@
         </div>
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title" id="zoneSectionTitle">Sebaran Zona (delivery_unitzone)</h3>
-            <span class="muted" id="zoneSectionHint">Ketuk zona untuk lihat Delivery</span>
+            <h3 class="card-title">Sebaran Zona</h3>
+            <span class="muted">Ketuk zona untuk lihat Delivery</span>
           </div>
           <div id="zoneMatrixList"></div>
         </div>
@@ -260,22 +355,21 @@
       <section id="tab-delivery" class="tab-panel hidden">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title" id="deliveryCardTitle">Monitoring Delivery</h3>
+            <h3 class="card-title">Monitoring Delivery</h3>
             <span class="badge badge-info" id="deliveryCountBadge">0 data</span>
           </div>
           <div class="chip-row" id="deliveryFilterChips">
             <button class="chip active" data-filter="ALL" onclick="setDeliveryFilter('ALL', this)">Pending (All)</button>
             <button class="chip" data-filter="MATCHED_AWB" onclick="setDeliveryFilter('MATCHED_AWB', this)">AWB Sama</button>
-            <button class="chip" data-filter="OP204" onclick="setDeliveryFilter('OP204', this)">Op 204 (Staging)</button>
-            <button class="chip" data-filter="OP205" onclick="setDeliveryFilter('OP205', this)">Op 205 (Delivery)</button>
+            <button class="chip" data-filter="OP204" onclick="setDeliveryFilter('OP204', this)">Op 204</button>
+            <button class="chip" data-filter="OP205" onclick="setDeliveryFilter('OP205', this)">Op 205</button>
             <button class="chip" data-filter="OP210" onclick="setDeliveryFilter('OP210', this)">Op 210</button>
             <button class="chip" data-filter="AGING3" onclick="setDeliveryFilter('AGING3', this)">Aging &ge; 3 Hari</button>
             <button class="chip" data-filter="HIGHCOD" onclick="setDeliveryFilter('HIGHCOD', this)">High COD (&gt;200rb)</button>
-            <button class="chip" data-filter="MISS" onclick="setDeliveryFilter('MISS', this)">Lewat SLA</button>
             <button class="chip" data-filter="SUMMARY" onclick="setDeliveryFilter('SUMMARY', this)">Dibawa Satria</button>
           </div>
           <div class="form-group" style="margin-bottom:8px;">
-            <input type="text" id="deliverySearch" class="search-box" placeholder="Cari AWB, NIK, Zona/Wilayah, Kendala..." oninput="resetDeliveryPageAndRender()" />
+            <input type="text" id="deliverySearch" class="search-box" placeholder="Cari AWB, NIK, Zona, Kendala..." oninput="resetDeliveryPageAndRender()" />
           </div>
           <div id="deliveryListContainer"></div>
           <div class="pager">
@@ -328,15 +422,13 @@
 
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title" id="prodRekapTitle">Rekap Produktivitas</h3>
+            <h3 class="card-title">Rekap Produktivitas</h3>
             <div class="btn-group">
               <button class="btn-secondary active-mode" id="btnModeDaily" onclick="setProdMode('DAILY')">Harian</button>
               <button class="btn-secondary" id="btnModeMonthly" onclick="setProdMode('MONTHLY')">Bulanan</button>
             </div>
           </div>
           <div id="prodRoleBanner"></div>
-          <div id="prodStatusSummary" class="item-meta" style="margin-bottom:10px;"></div>
-          <div id="prodMissingList"></div>
           <div id="prodListContainer"></div>
         </div>
       </section>
@@ -344,7 +436,7 @@
       <section id="tab-pickup" class="tab-panel hidden">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title" id="pickupCardTitle">Monitoring Pickup</h3>
+            <h3 class="card-title">Monitoring Pickup</h3>
             <span class="badge badge-info" id="pickupCountBadge">0 data</span>
           </div>
           <div class="chip-row" id="pickupFilterChips">
@@ -354,7 +446,7 @@
             <button class="chip" data-pfilter="OP_60" onclick="setPickupFilter('OP_60', this)">OpCode 60</button>
           </div>
           <div class="form-group" style="margin-bottom:8px;">
-            <input type="text" id="pickupSearch" class="search-box" placeholder="Cari AWB, Customer, Zona/Wilayah..." oninput="resetPickupPageAndRender()" />
+            <input type="text" id="pickupSearch" class="search-box" placeholder="Cari AWB, Customer, Zona..." oninput="resetPickupPageAndRender()" />
           </div>
           <div id="pickupListContainer"></div>
           <div class="pager">
@@ -367,7 +459,7 @@
     </div>
   </main>
 
-  <nav class="bottom-nav" id="bottomNav">
+  <nav class="bottom-nav hidden" id="bottomNav">
     <button class="nav-btn active" data-tab="ringkasan" onclick="switchTab('ringkasan', this)"><span class="nav-icon">📊</span><span>Ringkasan</span></button>
     <button class="nav-btn" data-tab="delivery" onclick="switchTab('delivery', this)"><span class="nav-icon">📦</span><span>Delivery</span></button>
     <button class="nav-btn" data-tab="produktivitas" onclick="switchTab('produktivitas', this)"><span class="nav-icon">⚡</span><span>Produktivitas</span></button>
@@ -375,27 +467,14 @@
   </nav>
 
   <div id="loginModal" class="modal-backdrop hidden">
-    <div class="modal-box glass-modal">
-      <h3 class="modal-title" style="color:#fff;">Sign In LMNS0 Cilacap</h3>
+    <div class="modal-box">
+      <h3 class="modal-title">Login LMNS0 Cilacap</h3>
       <form id="loginForm" onsubmit="handleLogin(event, 'modal')">
-        <div class="form-group">
-          <label class="glass-label" for="loginNik">NIK</label>
-          <div class="glass-input-box" style="margin-bottom:0;">
-            <span class="glass-icon">🪪</span>
-            <input type="text" id="loginNik" class="glass-input" placeholder="Contoh: 10082233" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="glass-label" for="loginPassword">Password / PIN</label>
-          <div class="glass-input-box" style="margin-bottom:0;">
-            <span class="glass-icon">🔒</span>
-            <input type="password" id="loginPassword" class="glass-input" placeholder="Masukkan Password / PIN" required />
-            <button type="button" class="glass-eye-btn" onclick="togglePasswordVisibility('loginPassword', this)">Lihat</button>
-          </div>
-        </div>
+        <div class="form-group"><label for="loginNik">NIK</label><input type="text" id="loginNik" required /></div>
+        <div class="form-group"><label for="loginPassword">Password / PIN</label><input type="password" id="loginPassword" required /></div>
         <div class="btn-group" style="margin-top:12px;">
           <button type="button" class="btn-secondary" style="flex:1;" onclick="closeLoginModal()">Batal</button>
-          <button type="submit" class="glass-btn-submit" style="flex:2;" id="btnDoLogin">Sign In &rarr;</button>
+          <button type="submit" class="btn-accent" style="flex:2;" id="btnDoLogin">Login</button>
         </div>
       </form>
     </div>
@@ -404,7 +483,7 @@
   <div id="forgotPassModal" class="modal-backdrop hidden" onclick="closeForgotPassModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <h3 class="modal-title">Lupa Password</h3>
-      <p class="muted" style="margin:0 0 10px;">Reset password dilakukan oleh Leader/Koordinator via Supabase/SQL.</p>
+      <p class="muted" style="margin:0 0 10px;">Reset PIN/password dilakukan oleh Leader/Koordinator di Supabase.</p>
       <div class="form-group"><label for="forgotNikInput">NIK Anda</label><input type="text" id="forgotNikInput" oninput="updateForgotRequestText()" /></div>
       <div class="form-group"><label for="forgotRequestPreview">Format Pesan</label><textarea id="forgotRequestPreview" rows="3" readonly></textarea></div>
       <div class="btn-group" style="margin-top:12px;">
@@ -457,17 +536,13 @@
       user: null, data: null, activeTab: 'ringkasan',
       deliveryFilter: 'ALL', deliveryZoneFilter: '', deliveryPage: 1,
       pickupFilter: 'ALL', pickupPage: 1, prodMode: 'DAILY',
-      prodDateInitialized: false, lastAttemptStatus: null
+      prodDateInitialized: false, selectedSatriaNik: ''
     };
 
     async function sbRpc_(fnName, bodyObj) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-          'Content-Type': 'application/json'
-        },
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(bodyObj || {})
       });
       const json = await res.json().catch(() => null);
@@ -477,10 +552,7 @@
 
     async function sbSelect_(table, query = '') {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}${query ? '?' + query : ''}`, {
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-        }
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
       });
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.message || `HTTP ${res.status}`);
@@ -491,10 +563,8 @@
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
         method: 'POST',
         headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
+          'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json', 'Prefer': 'return=representation'
         },
         body: JSON.stringify(rowObj)
       });
@@ -504,17 +574,11 @@
     }
 
     function getJakartaTodayIso_() {
-      return new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).format(new Date());
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     }
-
     function getJakartaClock_() {
-      return new Intl.DateTimeFormat('id-ID', {
-        timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit'
-      }).format(new Date());
+      return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
     }
-
     function normalizeAwbKey_(awb) { return String(awb ?? '').replace(/\s+/g, '').trim().toUpperCase(); }
     function parseZoneList_(z) { return String(z ?? '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean); }
     function matchesZoneFilter_(rowZ, targetZ) {
@@ -524,13 +588,19 @@
     }
     function isLeaderRole() {
       const r = String(state.user?.role || '').trim().toLowerCase();
-      return ['leader', 'kordinator', 'koordinator'].includes(r);
+      return ['leader', 'kordinator', 'koordinator', 'admin', 'spv'].includes(r);
     }
     function getAssignedSatriaZone_() { return isLeaderRole() ? '' : String(state.user?.zona || '').trim().toUpperCase(); }
-    function isNonSatriaAccount_(acc) {
-      if (!acc) return false;
-      return ['leader', 'kordinator', 'koordinator', 'admin', 'spv'].includes(String(acc.role || '').trim().toLowerCase());
+
+    function syncAuthShell_() {
+      const ok = Boolean(state.user?.nik) && !isSessionExpired(state.user);
+      document.body.classList.toggle('auth-mode', !ok);
+      document.getElementById('mainTopbar').classList.toggle('hidden', !ok);
+      document.getElementById('bottomNav').classList.toggle('hidden', !ok);
+      document.getElementById('guestNotice').classList.toggle('hidden', ok);
+      document.getElementById('dashboardContent').classList.toggle('hidden', !ok);
     }
+
     function isRememberNikEnabled_() { const c = document.getElementById('rememberNikCheck'); return c ? Boolean(c.checked) : true; }
     function getLastNik_() { try { return String(localStorage.getItem(LAST_NIK_STORAGE_KEY) || '').trim(); } catch (e) { return ''; } }
     function saveLastNik_(nik) {
@@ -554,12 +624,12 @@
       const modalNik = document.getElementById('loginNik');
       if (lastNik) {
         if (badge) badge.textContent = `NIK Tersimpan: ${lastNik}`;
-        if (hint) hint.textContent = `Ingat NIK (${lastNik})`;
+        if (hint) hint.textContent = `Ingat (${lastNik})`;
         if (inlineNik && !inlineNik.value) inlineNik.value = lastNik;
         if (modalNik && !modalNik.value) modalNik.value = lastNik;
       } else {
         if (badge) badge.textContent = 'NIK Tersimpan: -';
-        if (hint) hint.textContent = 'Ingat NIK terakhir';
+        if (hint) hint.textContent = 'Ingat NIK';
       }
     }
     function syncRoleVisibilityUi_() {
@@ -588,7 +658,7 @@
     function closeForgotPassModal(e) { if (e.target.id === 'forgotPassModal') hideForgotPassModal(); }
     function updateForgotRequestText() {
       const nik = (document.getElementById('forgotNikInput')?.value || '').trim() || '[NIK Anda]';
-      document.getElementById('forgotRequestPreview').value = `Halo Leader/Koordinator LMNS0 Cilacap, saya lupa password/PIN akun dengan NIK ${nik}. Mohon bantuan reset.`;
+      document.getElementById('forgotRequestPreview').value = `Halo Leader/Koordinator LMNS0 Cilacap, saya lupa password/PIN akun NIK ${nik}. Mohon bantuan reset.`;
     }
     function copyForgotRequestText() {
       const ta = document.getElementById('forgotRequestPreview');
@@ -599,8 +669,8 @@
     function formatZoneDisplay(c) { const clean = String(c || '').trim().toUpperCase(); return clean ? `${clean} • ${getZoneAreaName(clean)}` : '-'; }
     function getOpCodeBadge(op, cod = 0) {
       const code = String(op || '').trim();
-      if (code === '204') return `<span class="badge badge-info">Op 204 • Staging</span>`;
-      if (code === '205') return `<span class="badge badge-success">Op 205 • Delivery</span>`;
+      if (code === '204') return `<span class="badge badge-info">Op 204</span>`;
+      if (code === '205') return `<span class="badge badge-success">Op 205</span>`;
       if (code === '210') return Number(cod || 0) > 0 ? `<span class="badge badge-danger">COD Op 210</span>` : `<span class="badge badge-warn">Op 210</span>`;
       return code ? `<span class="badge badge-info">Op ${escapeHtml(code)}</span>` : '';
     }
@@ -620,13 +690,13 @@
       state.user = obj;
       try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
       updateHeaderAuthUi();
+      syncAuthShell_();
     }
     function isSessionExpired(u) { return !u?.nik || (u.expiresAt && Date.now() >= Number(u.expiresAt)); }
-    function expireSessionAndRelogin(msg = 'Sesi login telah berakhir, silakan login ulang.') {
+    function expireSessionAndRelogin(msg = 'Sesi berakhir, silakan login ulang.') {
       clearSession();
       document.getElementById('guestNoticeDesc').textContent = msg;
       showToast(msg, 3500);
-      openLoginModal();
     }
     function ensureActiveSession() {
       if (!state.user?.nik) return false;
@@ -634,11 +704,9 @@
       return true;
     }
     function clearSession() {
-      state.user = null; state.data = null; state.prodDateInitialized = false; state.lastAttemptStatus = null;
+      state.user = null; state.data = null; state.prodDateInitialized = false; state.selectedSatriaNik = '';
       try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
-      updateHeaderAuthUi(); applyLastNikToInputs_();
-      document.getElementById('dashboardContent').classList.add('hidden');
-      document.getElementById('guestNotice').classList.remove('hidden');
+      updateHeaderAuthUi(); applyLastNikToInputs_(); syncAuthShell_();
     }
     function updateHeaderAuthUi() {
       const ok = Boolean(state.user?.nik) && !isSessionExpired(state.user);
@@ -685,7 +753,7 @@
       } catch (err) {
         showToast('Error login: ' + (err?.message || err));
       } finally {
-        btn.disabled = false; btn.textContent = 'Sign In →';
+        btn.disabled = false; btn.textContent = isInline ? 'Login' : 'Login';
       }
     }
 
@@ -723,40 +791,46 @@
         const pendingDelivery = pendingRows.map(p => {
           const dt204 = p.tm_204 ? new Date(p.tm_204) : null;
           const agingDays = (dt204 && !isNaN(dt204.getTime())) ? Math.max(0, Math.floor((nowMs - dt204.getTime()) / 86400000)) : 0;
-          const cod = Number(p.cod_fix_amount || 0);
-          return { ...p, aging_days: agingDays, is_aging_3plus: agingDays >= 3, is_high_cod: cod > 200000, sla_status: '' };
+          return { ...p, aging_days: agingDays };
         });
 
         const courierRowsByDate = {};
-        const submittedByDateMap = {};
         const monthlyMap = {};
         const kurirMap = new Map();
-        let latestProdDate = '';
+
+        const addKurir_ = (nikRaw, namaRaw, zonaRaw) => {
+          const nik = String(nikRaw || '').trim();
+          if (!nik) return;
+          const nama = String(namaRaw || nik).trim();
+          const zona = String(zonaRaw || '').trim().toUpperCase();
+          if (!kurirMap.has(nik)) {
+            kurirMap.set(nik, { nik, nama, zona });
+          } else {
+            const ex = kurirMap.get(nik);
+            if ((!ex.nama || ex.nama === ex.nik) && nama) ex.nama = nama;
+            if (!ex.zona && zona) ex.zona = zona;
+          }
+        };
 
         prodRows.forEach(pr => {
           const tgl = String(pr.tanggal || '').slice(0, 10);
-          if (!tgl) return;
-          if (!latestProdDate || tgl > latestProdDate) latestProdDate = tgl;
           const nik = String(pr.nik || '').trim();
           const nama = String(pr.nama_kurir || nik).trim();
-          if (nik && !kurirMap.has(nik)) kurirMap.set(nik, { nik, nama, role: 'kurir', zona: String(pr.zona || '').trim() });
+          const zona = String(pr.zona || '').trim().toUpperCase();
+          addKurir_(nik, nama, zona);
+          if (!tgl) return;
 
           const nonCod = Number(pr.delivery_non_cod || 0);
           const cod = Number(pr.delivery_cod || 0);
           const pickup = Number(pr.pickup || 0);
           const pending = Number(pr.jumlah_pending || 0);
-          const catatan = String(pr.catatan_pending || '').trim();
 
           if (!courierRowsByDate[tgl]) courierRowsByDate[tgl] = [];
-          if (!submittedByDateMap[tgl]) submittedByDateMap[tgl] = [];
-          if (nik && !submittedByDateMap[tgl].includes(nik)) submittedByDateMap[tgl].push(nik);
-
           const ex = courierRowsByDate[tgl].find(x => x.nik === nik);
           if (ex) {
-            ex.delivery_non_cod += nonCod; ex.delivery_cod += cod; ex.pickup += pickup; ex.jumlah_pending += pending; ex.input_count += 1;
-            if (catatan) ex.catatan_pending = ex.catatan_pending ? `${ex.catatan_pending}; ${catatan}` : catatan;
+            ex.delivery_non_cod += nonCod; ex.delivery_cod += cod; ex.pickup += pickup; ex.jumlah_pending += pending;
           } else {
-            courierRowsByDate[tgl].push({ tanggal: tgl, nik, nama_kurir: nama, delivery_non_cod: nonCod, delivery_cod: cod, pickup, jumlah_pending: pending, catatan_pending: catatan, input_count: 1 });
+            courierRowsByDate[tgl].push({ tanggal: tgl, nik, nama_kurir: nama, delivery_non_cod: nonCod, delivery_cod: cod, pickup, jumlah_pending: pending });
           }
 
           const bulan = tgl.slice(0, 7);
@@ -766,30 +840,30 @@
           monthlyMap[mKey].non_cod += nonCod; monthlyMap[mKey].cod += cod; monthlyMap[mKey].pickup += pickup; monthlyMap[mKey].pending += pending;
         });
 
+        // Fallback daftar Satria dari detail_summary & pending_delivery_detail agar dropdown tidak pincang
+        summaryRows.forEach(s => addKurir_(s.satria_id, s.satria_name, s.delivery_unitzone || s.staging_destination));
+        pendingRows.forEach(p => addKurir_(p.latest_id, p.nama, p.delivery_unitzone));
+
+        const activeKurirs = Array.from(kurirMap.values()).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
         const rekapBulanan = Object.values(monthlyMap).map(m => {
           const onDuty = Object.keys(m.daysSet).length;
           const total = m.non_cod + m.cod + m.pickup;
-          return { bulan: m.bulan, nik: m.nik, nama_kurir: m.nama_kurir, on_duty: onDuty, non_cod: m.non_cod, cod: m.cod, pickup: m.pickup, pending: m.pending, total_produktivitas: total, avg_harian: onDuty ? Math.round((total / onDuty) * 10) / 10 : 0 };
+          return { bulan: m.bulan, nik: m.nik, nama_kurir: m.nama_kurir, on_duty: onDuty, total_produktivitas: total, avg_harian: onDuty ? Math.round((total / onDuty) * 10) / 10 : 0 };
         }).sort((a, b) => b.bulan.localeCompare(a.bulan) || b.total_produktivitas - a.total_produktivitas);
 
         state.data = {
           loadedAt: getJakartaClock_(),
           jktTodayIso,
-          latestProdDate,
           deliveryTargetPct,
           pendingDelivery,
           detailSummary: summaryRows,
-          deliverySlaList: [],
           dataPickup: pickupRows,
-          activeKurirs: Array.from(kurirMap.values()),
+          activeKurirs,
           courierRowsByDate,
-          submittedByDateMap,
-          rekapBulanan,
-          anomalies: []
+          rekapBulanan
         };
 
-        document.getElementById('guestNotice').classList.add('hidden');
-        document.getElementById('dashboardContent').classList.remove('hidden');
+        syncAuthShell_();
         document.getElementById('syncTimeText').textContent = 'Sinkron: ' + state.data.loadedAt;
         renderAll();
         if (forceRefresh) showToast('Data diperbarui');
@@ -823,7 +897,7 @@
       const z = getAssignedSatriaZone_();
       const pendingList = (!z ? (d.pendingDelivery || []) : (d.pendingDelivery || []).filter(x => matchesZoneFilter_(x.delivery_unitzone, z))).map(p => {
         const match = (d.detailSummary || []).find(s => normalizeAwbKey_(s.awb) === normalizeAwbKey_(p.awb));
-        return { ...p, is_matched_awb: Boolean(match), match_source: match ? 'BOTH' : 'PENDING_ONLY', summary_record: match || null };
+        return { ...p, is_matched_awb: Boolean(match) };
       });
       const summaryList = !z ? (d.detailSummary || []) : (d.detailSummary || []).filter(x => matchesZoneFilter_(x.delivery_unitzone || x.staging_destination, z));
       const pickupList = !z ? (d.dataPickup || []) : (d.dataPickup || []).filter(x => matchesZoneFilter_(x.pickup_unitzone, z));
@@ -831,8 +905,7 @@
     }
 
     function renderRingkasan() {
-      const d = state.data, leader = isLeaderRole(), sc = getZoneScopedDatasets_();
-      const p = sc.pendingList;
+      const d = state.data, leader = isLeaderRole(), sc = getZoneScopedDatasets_(), p = sc.pendingList;
       const op204 = p.filter(x => String(x.latest_op_code) === '204').length;
       const op205 = p.filter(x => String(x.latest_op_code) === '205').length;
       const op210 = p.filter(x => String(x.latest_op_code) === '210' && Number(x.cod_fix_amount || 0) > 0).length;
@@ -872,7 +945,7 @@
       const leader = isLeaderRole(), sc = getZoneScopedDatasets_();
       const f = (!leader && state.deliveryFilter === 'MATCHED_AWB') ? 'ALL' : state.deliveryFilter;
       const q = (document.getElementById('deliverySearch').value || '').trim().toLowerCase();
-      let list = f === 'SUMMARY' ? sc.summaryList.map(s => ({ ...s, latest_id: s.satria_id, nama: s.satria_name, latest_op_code: s.last_opcode, expect_delivery_dt: s.expected_date })) : sc.pendingList.slice();
+      let list = f === 'SUMMARY' ? sc.summaryList.map(s => ({ ...s, latest_id: s.satria_id, nama: s.satria_name, latest_op_code: s.last_opcode })) : sc.pendingList.slice();
       if (f === 'MATCHED_AWB' && leader) list = list.filter(x => x.is_matched_awb);
       if (f === 'OP204') list = list.filter(x => String(x.latest_op_code) === '204');
       if (f === 'OP205') list = list.filter(x => String(x.latest_op_code) === '205');
@@ -915,20 +988,38 @@
       if (!state.prodDateInitialized || !tgl.value) { tgl.value = state.data.jktTodayIso || getJakartaTodayIso_(); state.prodDateInitialized = true; }
       document.getElementById('prodDateBadge').textContent = 'WIB: ' + (state.data.jktTodayIso || '-');
       const sel = document.getElementById('prodSatriaSelect');
+      const nikInp = document.getElementById('prodNik');
+      const namaInp = document.getElementById('prodNama');
       const kurirs = state.data.activeKurirs || [];
-      if (isLeaderRole() && kurirs.length) {
+
+      if (isLeaderRole()) {
         sel.disabled = false;
-        sel.innerHTML = `<option value="">-- Pilih Satria --</option>` + kurirs.map(k => `<option value="${escapeHtml(k.nik)}" data-nama="${escapeHtml(k.nama)}" data-zona="${escapeHtml(k.zona || '')}">${escapeHtml(k.nama)} (${escapeHtml(k.nik)})</option>`).join('');
+        const prevNik = state.selectedSatriaNik || nikInp.value.trim();
+        sel.innerHTML = `<option value="">-- Pilih Satria --</option>` + kurirs.map(k =>
+          `<option value="${escapeHtml(k.nik)}" data-nama="${escapeHtml(k.nama)}" data-zona="${escapeHtml(k.zona || '')}">${escapeHtml(k.nama)} (${escapeHtml(k.nik)})</option>`
+        ).join('');
+        if (prevNik && kurirs.some(k => k.nik === prevNik)) {
+          sel.value = prevNik;
+          const opt = sel.options[sel.selectedIndex];
+          nikInp.value = prevNik;
+          namaInp.value = opt?.getAttribute('data-nama') || prevNik;
+        }
       } else {
         sel.disabled = true;
         sel.innerHTML = `<option value="${escapeHtml(state.user.nik)}">${escapeHtml(state.user.nama)} (${escapeHtml(state.user.nik)})</option>`;
-        document.getElementById('prodNik').value = state.user.nik;
-        document.getElementById('prodNama').value = state.user.nama;
+        nikInp.value = state.user.nik;
+        namaInp.value = state.user.nama;
       }
     }
+
     function onSatriaSelectChange() {
-      const sel = document.getElementById('prodSatriaSelect'), opt = sel.options[sel.selectedIndex];
-      if (sel.value) { document.getElementById('prodNik').value = sel.value; document.getElementById('prodNama').value = opt?.getAttribute('data-nama') || sel.value; }
+      const sel = document.getElementById('prodSatriaSelect');
+      const opt = sel.options[sel.selectedIndex];
+      state.selectedSatriaNik = sel.value || '';
+      if (sel.value) {
+        document.getElementById('prodNik').value = sel.value;
+        document.getElementById('prodNama').value = opt?.getAttribute('data-nama') || sel.value;
+      }
     }
     function onProdDateChange() { renderProduktivitas(); }
     function jumpToTodayProd() { document.getElementById('prodTanggal').value = state.data.jktTodayIso; renderProduktivitas(); }
@@ -937,12 +1028,24 @@
       e.preventDefault();
       if (!ensureActiveSession()) return;
       const btn = document.getElementById('btnSubmitProd');
+      const sel = document.getElementById('prodSatriaSelect');
+      const opt = sel?.options?.[sel.selectedIndex];
+      const chosenZona = opt?.getAttribute('data-zona') || state.user.zona || '';
+      const chosenNik = isLeaderRole() ? document.getElementById('prodNik').value.trim() : state.user.nik;
+      const chosenNama = isLeaderRole() ? document.getElementById('prodNama').value.trim() : state.user.nama;
+      const savedDate = document.getElementById('prodTanggal').value || state.data.jktTodayIso;
+
+      if (!chosenNik || !chosenNama) {
+        showToast('Pilih Satria atau isi NIK & Nama terlebih dahulu.');
+        return;
+      }
+
       btn.disabled = true; btn.textContent = 'Menyimpan...';
       const payload = {
-        tanggal: document.getElementById('prodTanggal').value,
-        nik: isLeaderRole() ? document.getElementById('prodNik').value.trim() : state.user.nik,
-        nama_kurir: isLeaderRole() ? document.getElementById('prodNama').value.trim() : state.user.nama,
-        zona: state.user.zona || '',
+        tanggal: savedDate,
+        nik: chosenNik,
+        nama_kurir: chosenNama,
+        zona: chosenZona,
         delivery_non_cod: Number(document.getElementById('prodNonCod').value || 0),
         delivery_cod: Number(document.getElementById('prodCod').value || 0),
         pickup: Number(document.getElementById('prodPickup').value || 0),
@@ -954,8 +1057,13 @@
       try {
         await sbInsert_('produktivitas_harian', payload);
         showToast('Input Berhasil');
-        document.getElementById('prodForm').reset();
-        state.prodDateInitialized = false;
+        document.getElementById('prodNonCod').value = '0';
+        document.getElementById('prodCod').value = '0';
+        document.getElementById('prodPickup').value = '0';
+        document.getElementById('prodPending').value = '0';
+        document.getElementById('prodCatatan').value = '';
+        document.getElementById('prodTanggal').value = savedDate;
+        state.prodDateInitialized = true;
         await loadDashboard(true);
       } catch (err) {
         showToast('Gagal simpan: ' + (err?.message || err));
@@ -1008,6 +1116,7 @@
         }
       } catch (e) {}
       updateHeaderAuthUi();
+      syncAuthShell_();
       if (state.user?.nik) loadDashboard(false);
     })();
   </script>
